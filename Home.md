@@ -77,6 +77,7 @@ world-settings:
 
         # should lava render checkerboard pattern for depth
         checkerboard: true
+
       # zoom settings
       zoom:
 
