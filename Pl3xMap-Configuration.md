@@ -35,7 +35,8 @@ settings:
     path: web
 
     # should the plugin overwrite all the public web files when the plugin starts up
-    # set to false if you want to edit the files by hand
+    # set to false if you want to edit the files by hand, but be warned you will
+    # have to keep the files updated yourself when internal changes happen
     auto-update: true
 
 # per-world map settings
