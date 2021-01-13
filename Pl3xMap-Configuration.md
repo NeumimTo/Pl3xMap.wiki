@@ -39,6 +39,25 @@ settings:
     # have to keep the files updated yourself when internal changes happen
     auto-update: true
 
+  # global UI settings
+  ui:
+
+    # the title of the web page
+    # variable {world} will be replaced with the world display_name
+    title: Pl3xMap - {world}
+
+    # show the coordinates box on the map
+    coordinates: true
+
+    # show the link box on the map
+    link: true
+
+    # sidebar controls. possible values are:
+    # pinned - default to pulled out and pinned
+    # unpinned - default to pushed in and unpinned
+    # hide - default to pushed in and hide the pin button
+    sidebar: pinned
+
 # per-world map settings
 world-settings:
 
@@ -51,14 +70,9 @@ world-settings:
       # is the map enabled for this world
       enabled: true
 
-      # water settings
-      water:
-
-        # should water be translucent (see through)
-        clear-depth: true
-
-        # should water render checkerboard pattern for depth
-        checkerboard: true
+      # the world's display name
+      # variable {world} will be replaced by the real name of the world
+      display_name: '{world}'
 
       # biome specific settings
       biomes:
@@ -70,6 +84,15 @@ world-settings:
         # possible values are 0 - 15
         # 0 will disable this feature
         blend-biomes: 4
+
+      # water settings
+      water:
+
+        # should water be translucent (see through)
+        clear-depth: true
+
+        # should water render checkerboard pattern for depth
+        checkerboard: true
 
       # lava specific settings
       lava:
@@ -88,15 +111,6 @@ world-settings:
 
         # extra zoom in levels beyond default
         extra: 2
-
-    # ui settings
-    ui:
-
-      # title of web page for this world
-      title: Pl3xMap
-
-      # show coordinates box on map
-      coordinates: true
 
     # player tracker settings
     player-tracker:
