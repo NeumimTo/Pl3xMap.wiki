@@ -4,4 +4,4 @@
 
 _<p align="center">Wiki is a work in progress.</p>_
 
-**<p align="center">[[Pl3xMap Configuration|Pl3xMap Configuration]]</p>**
+**<p align="center">[[Configuration|config.yml]]</p>**
