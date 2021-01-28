@@ -27,7 +27,7 @@ Players can omit the world param to use their current world.
 ```
 /map confirm
 ```
-This will... No fucking clue. Comings soon?
+This will confirm any potentially dangerous action. Right now it's only used for the `/map reset` command.
 
 ---
 
