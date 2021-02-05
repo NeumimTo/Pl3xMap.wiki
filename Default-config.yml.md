@@ -64,19 +64,11 @@ settings:
   # global UI settings
   ui:
 
-    # the title of the web page
-    # variable {world} will be replaced with the world's
-    # display_name set below in the world-settings section
-    title: Pl3xMap - {world}
-
     # this controls the box showing coordinates on mouse position
     coordinates:
 
       # show the coordinates box on the map
       enabled: true
-
-      # html inside the coordinate box
-      label: Coordinates<br/>{x}, {z}
 
     # this is the link box containing a link to the current map view
     link:
@@ -92,14 +84,6 @@ settings:
       # unpinned - default to pushed in and unpinned
       # hide - default to pushed in and hide the pin button
       pinned: pinned
-
-      # the label for the player list
-      # {cur} is the amount of current online players
-      # {max} is the maximum amount of players allowed
-      player-list-label: Players ({cur}/{max})
-
-      # the label for the world list
-      world-list-label: Worlds
 
 # per-world map settings
 world-settings:
@@ -137,6 +121,9 @@ world-settings:
       # the maximum height which to draw blocks on the map.
       # use -1 to use the world's max build height.
       max-height: -1
+
+      # how often (in seconds) to display render progress in console
+      render-progress-interval: 1
 
       # This number of JVM threads to use for rendering
       # (this is _not_ the same as cpu threads/cores)
@@ -227,9 +214,6 @@ world-settings:
           # hide the layer control (unchecked) by default
           default-hidden: false
 
-          # label for the layer control
-          label: Spawn
-
           # the priority of the layer control in the control box
           layer-priority: 0
 
@@ -247,9 +231,6 @@ world-settings:
 
           # hide the layer control (unchecked) by default
           default-hidden: false
-
-          # label for the layer control
-          label: World Border
 
           # the priority of the layer control in the control box
           layer-priority: 1
@@ -271,9 +252,6 @@ world-settings:
 
       # hide the layer control (unchecked) by default
       default-hidden: false
-
-      # label for the layer control
-      label: Players
 
       # the priority of the layer control in the control box
       layer-priority: 2
