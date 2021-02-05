@@ -129,7 +129,7 @@ world-settings:
 
       # each block has a specific color assigned to it. you can
       # pick your own color here for any blocks you want to change.
-      # any blocks _not_ in this list will use mojang's color.
+      # any blocks _not_ in this map will use mojang's color.
       blocks:
         minecraft:blue_orchid: '#2ABFFD'
         minecraft:lava: '#EA5C0F'
@@ -161,13 +161,13 @@ world-settings:
       # biome specific color overrides
       biomes:
 
-        # list of biomes and their grass colors
+        # map of biomes and their grass colors
         grass: {}
 
-        # list of biomes and their water colors
+        # map of biomes and their water colors
         water: {}
 
-        # list of biomes and their foliage (plant) colors
+        # map of biomes and their foliage (plant) colors
         foliage:
           minecraft:dark_forest_hills: '#1c7b07'
           minecraft:bamboo_jungle: '#1f8907'
