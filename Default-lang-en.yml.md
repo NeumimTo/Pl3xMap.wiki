@@ -44,7 +44,18 @@ command:
   show:
     not-hidden: <red><player> is not hidden from map
     shown: <green><player> is no longer hidden from map
+ui:
+  page-title: Pl3xMap - {world}
+  coordinates: Coordinates<br/>{x}, {z}
+  sidebar:
+    player-list: Players ({cur}/{max})
+    world-list: Worlds
+  layers:
+    player-tracker: Players
+    world-spawn: Spawn
+    world-border: World Border
 log:
+  prefix: <dark_aqua>[<light_purple>Pl3xMap</light_purple>]</dark_aqua>
   started-full-render: <dark_aqua>Started full map render for <yellow><world>
   started-radius-render: <dark_aqua>Started radius map render for <yellow><world>
   scanning-region-files: <yellow>Scanning region files...
@@ -54,11 +65,16 @@ log:
     been interrupted
   resumed-rendering: <dark_aqua>Rendering map for <yellow><world> <dark_aqua>has been
     resumed
-  scanning-region-progress: 'Render progress for world: <world>, <current_chunks>/<total_chunks>
-    chunks (<percent>), Elapsed: <elapsed>, ETA: <eta>, Rate: <rate>cps'
-  scanning-region-progress-with-regions: 'Render progress for world: <world>, <current_regions>/<total_regions>
-    regions, <current_chunks>/<total_chunks> chunks (<percent>), Elapsed: <elapsed>,
-    ETA: <eta>, Rate: <rate>cps'
+  scanning-region-progress: <gray>(</gray><yellow><percent></yellow><gray>)</gray>
+    <dark_aqua>World<gray>:</gray> <yellow><world></yellow> Chunks<gray>:</gray> <yellow><current_chunks></yellow><gray>/</gray><yellow><total_chunks></yellow>
+    Elapsed<gray>:</gray> <yellow><elapsed></yellow> ETA<gray>:</gray> <yellow><eta></yellow>
+    Rate<gray>:</gray> <yellow><rate></yellow> cps
+  scanning-region-progress-with-regions: <gray>(</gray><yellow><percent></yellow><gray>)</gray>
+    <dark_aqua>World<gray>:</gray> <yellow><world></yellow> Regions<gray>:</gray>
+    <yellow><current_regions></yellow><gray>/</gray><yellow><total_regions></yellow>
+    Chunks<gray>:</gray> <yellow><current_chunks></yellow><gray>/</gray><yellow><total_chunks></yellow>
+    Elapsed<gray>:</gray> <yellow><elapsed></yellow> ETA<gray>:</gray> <yellow><eta></yellow>
+    Rate<gray>:</gray> <yellow><rate></yellow> cps
   internal-web-disabled: <green>Internal webserver is disabled in config.yml
   internal-web-started: <green>Internal webserver running on <bind>:<port>
   internal-web-stopped: <green>Internal webserver stopped
