@@ -193,7 +193,7 @@ world-settings:
         clear-depth: true
 
         # should water render checkerboard pattern for depth
-        checkerboard: true
+        checkerboard: false
 
       # zoom settings
       zoom:
