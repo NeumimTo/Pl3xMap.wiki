@@ -5,7 +5,11 @@ config-version: 1
 # global settings which apply across the entire plugin/server
 settings:
 
-  # These are event listeners to trigger automatic updates on the map. When an event happens, the chunk it was in will be added to the queue to be re-rendered in the background. Some of these events can be rather heavy/laggy, so are disabled by default.
+  # These are event listeners to trigger automatic updates on
+  # the map. When an event happens, the chunk it was in will
+  # be added to the queue to be re-rendered in the background.
+  # Some of these events can be rather heavy/laggy, so are
+  # disabled by default.
   event-listeners:
 
     # This triggers when a player breaks a block
@@ -17,16 +21,24 @@ settings:
     # This triggers when a block is destroyed by an explosion
     BlockExplodeEvent: true
 
-    # This triggers when a block forms from world conditions (snow forming from snowfall, ice forming from cold, obsidian/cobblestone forming from contact with water, concrete forming from contact with water)
+    # This triggers when a block forms from world conditions
+    # (snow forming from snowfall, ice forming from cold,
+    # obsidian/cobblestone forming from contact with water,
+    # concrete forming from contact with water)
     BlockFormEvent: true
 
-    # This triggers when a block moves/spreads from block to another (water/lava flowing, teleporting dragon eggs)
+    # This triggers when a block moves/spreads from block to
+    # another (water/lava flowing, teleporting dragon eggs)
     BlockFromToEvent: false
 
-    # This triggers when a growable block grows (wheat, sugar cane, cactus, watermelon, pumpkin, turtle egg)
+    # This triggers when a growable block grows
+    # (wheat, sugar cane, cactus, watermelon, pumpkin, turtle egg)
     BlockGrowEvent: true
 
-    # This triggers when a block physics check is called. This event is a high frequency event, it may be called thousands of times per a second on a busy server. It is advised to enable the event with caution.
+    # This triggers when a block physics check is called. This
+    # event is a high frequency event, it may be called thousands
+    # of times per a second on a busy server. It is advised to
+    # enable the event with caution.
     BlockPhysicsEvent: false
 
     # This event triggers when a piston head extends (pushes)
@@ -38,7 +50,8 @@ settings:
     # This triggers when a player places a block
     BlockPlaceEvent: true
 
-    # This triggers when a block spreads to a new block (mushrooms spreading, fire spreading)
+    # This triggers when a block spreads to a new block
+    # (mushrooms spreading, fire spreading)
     BlockSpreadEvent: true
 
     # This triggers when a chunk loads
@@ -47,10 +60,12 @@ settings:
     # This triggers when a chunk generates
     ChunkPopulateEvent: true
 
-    # This triggers when a block forms from entities (snowman leaving snow trail, frostwalker enchant forming ice)
+    # This triggers when a block forms from entities
+    # (snowman leaving snow trail, frostwalker enchant forming ice)
     EntityBlockFormEvent: true
 
-    # This triggers when an entity changes a block and a more specific event is not available
+    # This triggers when an entity changes a block and a more
+    # specific event is not available
     EntityChangeBlockEvent: true
 
     # This triggers when an entity explodes
@@ -68,10 +83,13 @@ settings:
     # This triggers when a player moves or looks around
     PlayerMoveEvent: false
 
-    # This triggers when a player leaves the server (quit, kicked, timed out, etc)
+    # This triggers when a player leaves the server
+    # (quit, kicked, timed out, etc)
     PlayerQuitEvent: false
 
-    # This is triggered when an organic structure attempts to grow naturally or using bonemeal (sapling -> tree, mushroom -> huge mushroom)
+    # This is triggered when an organic structure attempts to
+    # grow naturally or using bonemeal
+    # (sapling -> tree, mushroom -> huge mushroom)
     StructureGrowEvent: true
 
 world-settings:
