@@ -1,3 +1,5 @@
+This is the main config file for the map.
+
 ```yaml
 # this is for internal use - do not change it!
 config-version: 1
