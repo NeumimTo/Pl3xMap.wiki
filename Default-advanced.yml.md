@@ -1,3 +1,6 @@
+This file is for editing advanced things with the map. Most users
+should never need to edit this file.
+
 ```yaml
 # this is for internal use - do not change it!
 config-version: 1
