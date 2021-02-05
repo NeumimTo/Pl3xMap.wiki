@@ -5,12 +5,22 @@ config-version: 1
 # global settings which apply across the entire plugin/server
 settings:
 
+  # output extra information to console (can be spammy)
+  debug-mode: false
+
   # set which language file to use. only english is supplied,
   # but you can add your own (PRs welcome)
   language-file: lang-en.yml
 
-  # output extra information to console (can be spammy)
-  debug-mode: false
+  # Edit the commands and aliases registered by this plugin
+  commands:
+
+    # The main command used
+    main-command-label: pl3xmap
+
+    # List of aliases to the main command
+    main-command-aliases:
+    - map
 
   # the internal web server settings
   internal-webserver:
@@ -27,23 +37,12 @@ settings:
     # the port the internal web server will bind to
     port: 8080
 
-  # Here you have the ability to override any block's color
-  color-overrides:
-
-    # This is a default override for mycelium that matches the
-    # in-game color more
-    minecraft:mycelium: '#6F6265'
-
-    # This is an example on how to _not_ override a block's color.
-    # Omitting the block from this list also works.
-    minecraft:dirt: none
-
   # Control the quality of the tile images
   image-quality:
 
-    # The compression of the PNG tile images (0.0 to favor no
-    # compression, 1.0 to favor compression). Compression may
-    # or may not slow down renders a bit.
+    # The compression of the PNG tile images
+    # (0.0 to favor speed, 1.0 to favor compression)
+    # Compression may or may not slow down renders a bit.
     compress-images: 0.0
 
   # web directory settings (where all the public files go)
@@ -60,16 +59,6 @@ settings:
     # files updated yourself when internal changes happen
     auto-update: true
 
-  # Edit the commands and aliases registered by this plugin
-  commands:
-
-    # The main command used
-    main-command-label: pl3xmap
-
-    # List of aliases to the main command
-    main-command-aliases:
-    - map
-
   # global UI settings
   ui:
 
@@ -78,17 +67,37 @@ settings:
     # display_name set below in the world-settings section
     title: Pl3xMap - {world}
 
-    # show the coordinates box on the map
-    coordinates: true
+    # this controls the box showing coordinates on mouse position
+    coordinates:
 
-    # show the link box on the map
-    link: true
+      # show the coordinates box on the map
+      enabled: true
 
-    # sidebar controls. possible values are:
-    # pinned - default to pulled out and pinned
-    # unpinned - default to pushed in and unpinned
-    # hide - default to pushed in and hide the pin button
-    sidebar: pinned
+      # html inside the coordinate box
+      label: Coordinates<br/>{x}, {z}
+
+    # this is the link box containing a link to the current map view
+    link:
+
+      # show the link box on the map
+      enabled: true
+
+    # side bar options
+    sidebar:
+
+      # sidebar pin control. possible values are:
+      # pinned - default to pulled out and pinned
+      # unpinned - default to pushed in and unpinned
+      # hide - default to pushed in and hide the pin button
+      pinned: pinned
+
+      # the label for the player list
+      # {cur} is the amount of current online players
+      # {max} is the maximum amount of players allowed
+      player-list-label: Players ({cur}/{max})
+
+      # the label for the world list
+      world-list-label: Worlds
 
 # per-world map settings
 world-settings:
@@ -107,9 +116,30 @@ world-settings:
       # of the world
       display_name: '{world}'
 
+      # the icon to use for this world. icons are located in
+      # the web/images/icons/ folder.
+      # only png files are allowed.
+      # do not include the .png file extension here.
+      # leave an empty string to use the default icon for this
+      # world type.
+      icon: ''
+
+      # when scanning for blocks to render, should we iterate up
+      # or iterate down. default is to iterate down from max-height
+      # until a valid block is found.
+      # iterating up can be useful for nether worlds if you want
+      # to render the lower portions of the map that are hidden
+      # by the higher islands, for example.
+      iterate-up: false
+
+      # the maximum height which to draw blocks on the map.
+      # use -1 to use the world's max build height.
+      max-height: -1
+
       # This number of JVM threads to use for rendering
       # (this is _not_ the same as cpu threads/cores)
-      max-render-threads: 8
+      # use -1 to use half the available threads
+      max-render-threads: -1
 
       # The background-render where automatic updates are
       # performed from triggered events
@@ -128,7 +158,8 @@ world-settings:
 
         # This number of JVM threads to use for background rendering
         # (this is _not_ the same as cpu threads/cores)
-        max-render-threads: 8
+        # use -1 to use half of the available threads
+        max-render-threads: -1
 
       # biome specific settings
       biomes:
@@ -140,6 +171,12 @@ world-settings:
         # possible values are 0 - 15
         # 0 will disable this feature
         blend-biomes: 4
+
+      # glass settings
+      glass:
+
+        # use translucent/clear colors for glass
+        clear: true
 
       # lava specific settings
       lava:
@@ -170,14 +207,77 @@ world-settings:
         # extra zoom in levels beyond default
         extra: 2
 
+      # world markers
+      markers:
+
+        # how often to check for updates of the world markers
+        update-interval-seconds: 15
+
+        # the spawn point of the world
+        spawn-icon:
+
+          # show the spawn point marker
+          enabled: true
+
+          # show the layer control for the spawn point
+          show-controls: true
+
+          # hide the layer control (unchecked) by default
+          default-hidden: false
+
+          # label for the layer control
+          label: Spawn
+
+          # the priority of the layer control in the control box
+          layer-priority: 0
+
+          # the z-index of the spawn marker on the map
+          z-index: 0
+
+        # the vanilla world border marker
+        world-border:
+
+          # show the vanilla world border on the map
+          enabled: true
+
+          # show the layer control for the spawn point
+          show-controls: true
+
+          # hide the layer control (unchecked) by default
+          default-hidden: false
+
+          # label for the layer control
+          label: World Border
+
+          # the priority of the layer control in the control box
+          layer-priority: 1
+
+          # the z-index of the world border on the map
+          z-index: 1
+
     # player tracker settings
     player-tracker:
 
       # show players on the map
       enabled: true
 
-      # show the toggle for player tracker in the layers menu
-      show-toggle: true
+      # how often to update the players
+      update-interval-seconds: 1
+
+      # show the layer control for player tracker
+      show-controls: true
+
+      # hide the layer control (unchecked) by default
+      default-hidden: false
+
+      # label for the layer control
+      label: Players
+
+      # the priority of the layer control in the control box
+      layer-priority: 2
+
+      # the z-index of the player markers on the map
+      z-index: 2
 
       # nameplate settings on player markers
       nameplate:
@@ -191,6 +291,12 @@ world-settings:
         # The url where player heads are fetched from
         # valid variables are {uuid} and {name}
         heads-url: https://mc-heads.net/avatar/{uuid}/16
+
+        # show player's armor in the nameplate
+        show-armor: true
+
+        # show player's health in the nameplate
+        show-health: true
 
       # player hide settings
       hide:
