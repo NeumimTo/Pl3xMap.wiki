@@ -68,6 +68,19 @@ Players can omit the player param to hide themselves.
 
 ---
 
+**pauserender**:
+```
+/map pauserender <world>
+```
+
+Permission: `pl3xmap.command.pauserender`
+
+This will pause any full/radius render in the specified world. Issue the command a second time to resume the render.
+
+Players can omit the world param to use their current world.
+
+---
+
 **radiusrender**:
 ```
 /map radiusrender <world> <radius> [center]
