@@ -151,4 +151,5 @@ world-settings:
           minecraft:jungle: '#1f8907'
           minecraft:dark_forest: '#1c7b07'
           minecraft:jungle_edge: '#1f8907'
+
 ```
