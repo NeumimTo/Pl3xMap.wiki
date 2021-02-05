@@ -5,7 +5,8 @@ config-version: 1
 # global settings which apply across the entire plugin/server
 settings:
 
-  # set which language file to use. only english is supplied, but you can add your own (PRs welcome)
+  # set which language file to use. only english is supplied,
+  # but you can add your own (PRs welcome)
   language-file: lang-en.yml
 
   # output extra information to console (can be spammy)
@@ -29,16 +30,20 @@ settings:
   # Here you have the ability to override any block's color
   color-overrides:
 
-    # This is a default override for mycelium that matches the in-game color more
+    # This is a default override for mycelium that matches the
+    # in-game color more
     minecraft:mycelium: '#6F6265'
 
-    # This is an example on how to _not_ override a block's color. Omitting the block from this list also works.
+    # This is an example on how to _not_ override a block's color.
+    # Omitting the block from this list also works.
     minecraft:dirt: none
 
   # Control the quality of the tile images
   image-quality:
 
-    # The compression of the PNG tile images (0.0 to favor no compression, 1.0 to favor compression). Compression may or may not slow down renders a bit.
+    # The compression of the PNG tile images (0.0 to favor no
+    # compression, 1.0 to favor compression). Compression may
+    # or may not slow down renders a bit.
     compress-images: 0.0
 
   # web directory settings (where all the public files go)
@@ -49,9 +54,10 @@ settings:
     # absolute paths will work here, too
     path: web
 
-    # should the plugin overwrite all the public web files when the plugin starts up
-    # set to false if you want to edit the files by hand, but be warned you will
-    # have to keep the files updated yourself when internal changes happen
+    # should the plugin overwrite all the public web files when
+    # the plugin starts up set to false if you want to edit the
+    # files by hand, but be warned you will have to keep the
+    # files updated yourself when internal changes happen
     auto-update: true
 
   # Edit the commands and aliases registered by this plugin
@@ -68,7 +74,8 @@ settings:
   ui:
 
     # the title of the web page
-    # variable {world} will be replaced with the world display_name
+    # variable {world} will be replaced with the world's
+    # display_name set below in the world-settings section
     title: Pl3xMap - {world}
 
     # show the coordinates box on the map
@@ -96,25 +103,31 @@ world-settings:
       enabled: true
 
       # the world's display name
-      # variable {world} will be replaced by the real name of the world
+      # the variable {world} will be replaced by the real name
+      # of the world
       display_name: '{world}'
 
-      # This number of JVM threads to use for rendering (this is _not_ the same as cpu threads/cores)
+      # This number of JVM threads to use for rendering
+      # (this is _not_ the same as cpu threads/cores)
       max-render-threads: 8
 
-      # The background-render where automatic updates are performed from triggered events
+      # The background-render where automatic updates are
+      # performed from triggered events
       background-render:
 
         # Enable this feature.
         enabled: true
 
-        # The maximum amout of chunks to render from the queue at time. Setting this too high may cause lag on your main thread if the queue gets too large
+        # The maximum amount of chunks to render from the queue at
+        # time. Setting this too high may cause lag on your main
+        # thread if the queue gets too large
         max-chunks-per-interval: 1024
 
         # How often to check the queue for any chunks needing updates
         interval-seconds: 15
 
-        # This number of JVM threads to use for background rendering (this is _not_ the same as cpu threads/cores)
+        # This number of JVM threads to use for background rendering
+        # (this is _not_ the same as cpu threads/cores)
         max-render-threads: 8
 
       # biome specific settings
@@ -146,10 +159,12 @@ world-settings:
       # zoom settings
       zoom:
 
-        # the maximum zoom level (it is advised to make this the default zoom level)
+        # the maximum zoom level
+        # (it is advised to make this the default zoom level)
         maximum: 3
 
-        # the default zoom level (where original tiles will be drawn)
+        # the default zoom level
+        # (where original tiles will be drawn)
         default: 3
 
         # extra zoom in levels beyond default
@@ -174,7 +189,8 @@ world-settings:
         show-head: true
 
         # The url where player heads are fetched from
-        heads-url: https://crafatar.com/avatars/{uuid}?size=16&default=MHF_Steve&overlay
+        # valid variables are {uuid} and {name}
+        heads-url: https://mc-heads.net/avatar/{uuid}/16
 
       # player hide settings
       hide:
