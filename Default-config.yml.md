@@ -2,7 +2,7 @@
 # this is for internal use - do not change it!
 config-version: 1
 
-# all settings are under this section
+# global settings which apply across the entire plugin/server
 settings:
 
   # set which language file to use. only english is supplied, but you can add your own (PRs welcome)
@@ -25,94 +25,6 @@ settings:
 
     # the port the internal web server will bind to
     port: 8080
-
-  # These are event listeners to trigger automatic updates on the map. When an event happens, the chunk it was in will be added to the queue to be re-rendered in the background. Some of these events can be rather heavy/laggy, so are disabled by default.
-  event-listeners:
-
-    # This triggers when a chunk loads
-    ChunkLoadEvent:
-      enabled: false
-      only-new-chunks: true
-
-    # This triggers when a player places a block
-    BlockPlaceEvent:
-      enabled: true
-
-    # This triggers when a player breaks a block
-    BlockBreakEvent:
-      enabled: true
-
-    # This triggers when leaves decay naturally
-    LeavesDecayEvent:
-      enabled: true
-
-    # This triggers when a block is destroyed by fire
-    BlockBurnEvent:
-      enabled: true
-
-    # This triggers when a block is destroyed by an explosion
-    BlockExplodeEvent:
-      enabled: true
-
-    # This triggers when a growable block grows (wheat, sugar cane, cactus, watermelon, pumpkin, turtle egg)
-    BlockGrowEvent:
-      enabled: true
-
-    # This triggers when a block forms from world conditions (snow forming from snowfall, ice forming from cold, obsidian/cobblestone forming from contact with water, concrete forming from contact with water)
-    BlockFormEvent:
-      enabled: true
-
-    # This triggers when a block forms from entities (snowman leaving snow trail, frostwalker enchant forming ice)
-    EntityBlockFormEvent:
-      enabled: true
-
-    # This triggers when a block spreads to a new block (mushrooms spreading, fire spreading)
-    BlockSpreadEvent:
-      enabled: true
-
-    # This triggers when a fluid's level changes
-    FluidLevelChangeEvent:
-      enabled: true
-
-    # This triggers when an entity explodes
-    EntityExplodeEvent:
-      enabled: true
-
-    # This triggers when an entity changes a block and a more specific event is not available
-    EntityChangeBlockEvent:
-      enabled: true
-
-    # This is triggered when an organic structure attempts to grow naturally or using bonemeal (sapling -> tree, mushroom -> huge mushroom)
-    StructureGrowEvent:
-      enabled: true
-
-    # This triggers when a block moves/spreads from block to another (water/lava flowing, teleporting dragon eggs)
-    BlockFromToEvent:
-      enabled: false
-
-    # This triggers when a player joins the server
-    PlayerJoinEvent:
-      enabled: false
-
-    # This triggers when a player leaves the server (quit, kicked, timed out, etc)
-    PlayerQuitEvent:
-      enabled: false
-
-    # This triggers when a player moves or looks around
-    PlayerMoveEvent:
-      enabled: false
-
-    # This triggers when a block physics check is called. This event is a high frequency event, it may be called thousands of times per a second on a busy server. It is advised to enable the event with caution.
-    BlockPhysicsEvent:
-      enabled: false
-
-    # This event triggers when a piston head extends (pushes)
-    BlockPistonExtendEvent:
-      enabled: false
-
-    # This event triggers when a piston head retracts (pulls)
-    BlockPistonRetractEvent:
-      enabled: false
 
   # Here you have the ability to override any block's color
   color-overrides:
