@@ -92,8 +92,17 @@ settings:
     # (sapling -> tree, mushroom -> huge mushroom)
     StructureGrowEvent: true
 
+# world specific settings
 world-settings:
+
+  # default settings to be applied to all loaded worlds
   default:
+
+    # list of blocks for iterating upwards (see config.yml)
+    # the scan stops at the first block found then turns around
+    # to scan downward for a valid block. All blocks _not_ in this
+    # list are skipped on the scan up.
+    # (this default is an example for the nether world)
     iterate-up-base-blocks:
     - minecraft:netherrack
     - minecraft:glowstone
@@ -107,12 +116,20 @@ world-settings:
     - minecraft:nether_quartz_ore
     - minecraft:magma_block
     - minecraft:basalt
+
+    # a list of blocks which will not be drawn on the map
     invisible-blocks:
     - minecraft:tall_grass
     - minecraft:fern
     - minecraft:grass
     - minecraft:large_fern
+
+    # override mojang's colors
     color-overrides:
+
+      # each block has a specific color assigned to it. you can
+      # pick your own color here for any blocks you want to change.
+      # any blocks _not_ in this list will use mojang's color.
       blocks:
         minecraft:blue_orchid: '#2ABFFD'
         minecraft:lava: '#EA5C0F'
@@ -140,9 +157,17 @@ world-settings:
         minecraft:white_tulip: '#D6E8E8'
         minecraft:wither_rose: '#211A16'
         minecraft:sunflower: '#FFEC4F'
+
+      # biome specific color overrides
       biomes:
+
+        # list of biomes and their grass colors
         grass: {}
+
+        # list of biomes and their water colors
         water: {}
+
+        # list of biomes and their foliage (plant) colors
         foliage:
           minecraft:dark_forest_hills: '#1c7b07'
           minecraft:bamboo_jungle: '#1f8907'
