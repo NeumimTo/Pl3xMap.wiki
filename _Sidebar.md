@@ -4,6 +4,7 @@
   * [[Default config.yml|Default config.yml]]
   * [[Default lang-en.yml|Default lang-en.yml]]
   * [[Default advanced.yml|Default advanced.yml]]
+  * [[Interval vs External Web Server|Interval vs External Web Server]]
 * **Plugin Developers**
   * [[Integration|Integration]]
   * [[Basic API|Basic API]]
