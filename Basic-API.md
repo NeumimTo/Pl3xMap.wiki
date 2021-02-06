@@ -8,7 +8,7 @@ To get a MapWorld from the API:
 
 ```java
 World world = Bukkit.getWorld("world");
-MapWorld mapWorld = api.getWorldIfEnabled(world);
+MapWorld mapWorld = api.getWorldIfEnabled(world).orElse(null);
 ```
 
 To create a LayerProvider:
