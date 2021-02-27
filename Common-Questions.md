@@ -41,4 +41,24 @@ This simply disables _all_ worlds by default, then explicitly enables only the m
 
 ## How do I change the name of the world in the sidebar?
 
-Same thing as 
+Same thing as [How do I disable/enable worlds](https://github.com/pl3xgaming/Pl3xMap/wiki/Common-Questions#how-do-i-disableenable-worlds), use the per-world settings to override the `display_name` of the worlds.
+
+```yaml
+world-settings:
+  default:
+    map:
+      display_name: {world}
+  world:
+    map:
+      display_name: Overworld
+  world_nether:
+    map:
+      display_name: Nether
+  world_the_end:
+    map:
+      display_name: The End
+```
+
+Here, the `{world}` is a variable that gets replaced with the world's _real_ name. For a lot of people, this is undesirable because of the capitalization and underscores. So just override each world with your own display name.
+
+---
