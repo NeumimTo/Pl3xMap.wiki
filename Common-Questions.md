@@ -92,3 +92,14 @@ Here is the default open graph meta tags to look for in `index.html`:
 ```
 
 ---
+
+## How do I edit the page's title in the browser tab?
+
+This is easily editable in the locale files.
+
+```yaml
+ui:
+  page-title: Testing - {world}
+```
+
+The `{world}` variable here is from the world's `display_name` in `config.yml`.
