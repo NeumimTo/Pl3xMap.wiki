@@ -29,4 +29,10 @@ The default port is 8080. You will want to ensure this port is open to outside i
 
 There are 2 main options people use these days for web servers. Apache2, and Nginx.
 
-Todo: fill out basic instructions for common setups
+### Apache
+
+_todo_
+
+### Nginx
+
+_todo_
