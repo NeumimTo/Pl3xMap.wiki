@@ -1,4 +1,4 @@
-## Installation
+Installation of the plugin is extremely simple.
 
 1) Download the plugin jar and place it in your server's `plugins` directory
 2) Start your server to let all the default configs and files generate
