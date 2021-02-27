@@ -21,7 +21,7 @@ world-settings:
       enabled: false
 ```
 
-This will enable _all_ worlds by default, then explicitly disable the nether and end worlds.
+This will enable _all_ worlds by default, then explicitly disable the nether and end worlds. This is for if you have many worlds and want most of them enabled.
 
 Another option would be:
 
@@ -35,6 +35,10 @@ world-settings:
       enabled: true
 ```
 
-This simply disables _all_ worlds by default, then explicitly enables only the main world.
+This simply disables _all_ worlds by default, then explicitly enables only the main world. Sometimes this is the easier choice if you have many worlds but only want a few enabled.
 
 ---
+
+## How do I change the name of the world in the sidebar?
+
+Same thing as 
