@@ -46,7 +46,7 @@ This simply disables _all_ worlds by default, then explicitly enables only the m
 
 ## How do I change the name of the world in the sidebar?
 
-Same thing as [How do I disable/enable worlds](https://github.com/pl3xgaming/Pl3xMap/wiki/Common-Questions#how-do-i-disableenable-worlds), use the per-world settings to override the `display_name` of the worlds.
+Same thing as [How do I disable/enable worlds](#how-do-i-disableenable-worlds), use the per-world settings to override the `display_name` of the worlds.
 
 ```yaml
 world-settings:
