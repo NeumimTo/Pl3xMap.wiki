@@ -74,7 +74,7 @@ The embed data is just open graph meta tags in the main html document. You can e
 
 > 🔴 **Important** 🔴
 > 
-> To prevent the plugin from overriting any changes you make to the html/css/js files you _must_ disable `settings.web-directory.auto-update`
+> To prevent the plugin from overwriting any changes you make to the html/css/js files you _must_ disable `settings.web-directory.auto-update`
 
 Here is the default open graph meta tags to look for in `index.html`:
 
