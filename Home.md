@@ -3,7 +3,7 @@
 </p>
 
 
-_<p align="center">Wiki is a work in progress.</p>_
+_<p align="center">Wiki is a work in progress</p>_
 
 
 <p align="center">Use the side nav links for detailed information</p>
