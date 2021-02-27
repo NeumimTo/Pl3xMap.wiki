@@ -2,6 +2,8 @@ Here are a list of common questions we've been asked, and the answers we give.
 
 * [How do I disable/enable worlds?](#how-do-i-disableenable-worlds)
 * [How do I change the name of the world in the sidebar?](#how-do-i-change-the-name-of-the-world-in-the-sidebar)
+* [How do I disable/change the map link's embed data?](#how-do-i-disablechange-the-map-links-embed-data)
+* [How do I edit the page's title in the browser tab?](#how-do-i-edit-the-pages-title-in-the-browser-tab)
 
 ---
 
