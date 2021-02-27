@@ -65,3 +65,28 @@ world-settings:
 Here, the `{world}` is a variable that gets replaced with the world's _real_ name. For a lot of people, this is undesirable because of the capitalization and underscores. So just override each world with your own display name.
 
 ---
+
+## How do I disable/change the map link's embed data?
+
+The embed data is just open graph meta tags in the main html document. You can edit these (or delete them) to your liking.
+
+> 🔴 **Important** ❗ To prevent the plugin from overriting any changes you make to the html/css/js files you _must_ disable `settings.web-directory.auto-update`
+
+Here is the default open graph meta tags to look for in `index.html`:
+
+```html
+    <meta name="description" content="Blazing fast live mapping solution for Paper and friends">
+    <meta property="og:url" content="https://github.com/pl3xgaming/Pl3xMap">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Pl3xMap">
+    <meta property="og:description" content="Blazing fast live mapping solution for Paper and friends">
+    <meta property="og:image" content="https://github.com/pl3xgaming/Pl3xMap/raw/master/plugin/src/main/resources/web/images/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="twitter:domain" content="github.com/pl3xgaming/Pl3xMap">
+    <meta property="twitter:url" content="https://github.com/pl3xgaming/Pl3xMap">
+    <meta name="twitter:title" content="Pl3xMap">
+    <meta name="twitter:description" content="Blazing fast live mapping solution for Paper and friends">
+    <meta name="twitter:image" content="https://github.com/pl3xgaming/Pl3xMap/raw/master/plugin/src/main/resources/web/images/og.png">
+```
+
+---
