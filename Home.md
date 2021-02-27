@@ -6,4 +6,5 @@
 _<p align="center">Wiki is a work in progress.</p>_
 
 
-Use the side nav links for detailed information
+<p align="center">Use the side nav links for detailed information</p>
+
