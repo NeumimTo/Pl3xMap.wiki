@@ -10,4 +10,4 @@ You can then access the map by going to `http://your-ip:port`. The port is 8080 
 
 > Note: Some server hosts may have port restrictions. It is up to you to contact your host to find out what ports you have available to you.
 
-You are now running the map using the built in internal web server. If you already have an external web server (or want to add one) follow the [external server instructions](https://github.com/pl3xgaming/Pl3xMap/wiki/Interval-vs-External-Web-Server#external-server).
+You are now running the map using the built in internal web server. If you already have an external web server (or want to add one) follow the [external server instructions](Interval-vs-External-Web-Server#external-server).
