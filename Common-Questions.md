@@ -2,6 +2,11 @@ Here are a list of common questions we've been asked, and the answers we give.
 
 ---
 
+* [How do I disable/enable worlds?](#how-do-i-disableenable-worlds)
+* [How do I change the name of the world in the sidebar?](#how-do-i-change-the-name-of-the-world-in-the-sidebar)
+
+---
+
 ## How do I disable/enable worlds?
 
 The config.yml is setup with per-world settings, just like spigot/paper/purpur's configs are. In the `world-settings` you will add in any world specific settings you'd like to override from `default`.
