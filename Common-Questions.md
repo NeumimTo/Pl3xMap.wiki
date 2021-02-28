@@ -72,9 +72,9 @@ Here, the `{world}` is a variable that gets replaced with the world's _real_ nam
 
 The embed data is just open graph meta tags in the main html document. You can edit these (or delete them) to your liking.
 
-> 🔴 **Important** 🔴
-> 
-> To prevent the plugin from overwriting any changes you make to the html/css/js files you _must_ disable `settings.web-directory.auto-update`
+| ❗ **Important** ❗ |
+| :---------------: |
+| To prevent the plugin from overwriting any changes you make to the html/css/js files you _must_ disable `settings.web-directory.auto-update` |
 
 Here is the default open graph meta tags to look for in `index.html`:
 
