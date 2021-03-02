@@ -101,7 +101,7 @@ This is easily editable in the locale files.
 
 ```yaml
 ui:
-  page-title: Testing - {world}
+  page-title: Pl3xMap - {world}
 ```
 
 The `{world}` variable here is from the world's `display_name` in `config.yml`.
