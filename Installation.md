@@ -12,4 +12,4 @@ You can then access the map by going to `http://your-ip:port`. The port is 8080 
 | :---------: |
 | Some server hosts may have port restrictions. It is up to _you_ to contact your host to find out what ports you have available to you. |
 
-You are now running the map using the built in internal web server. If you already have an external web server (or want to add one) follow the [external server instructions](Interval-vs-External-Web-Server#external-server).
+You are now running the map using the built in internal web server. If you already have an external web server (or want to add one) follow the [external server instructions](Internal-vs-External-Web-Server#external-server).

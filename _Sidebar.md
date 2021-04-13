@@ -5,7 +5,7 @@
   * [[Default config.yml|Default config.yml]]
   * [[Default lang-en.yml|Default lang-en.yml]]
   * [[Default advanced.yml|Default advanced.yml]]
-  * [[Interval vs External Web Server|Interval vs External Web Server]]
+  * [[Internal vs External Web Server|Internal vs External Web Server]]
   * [[Common Questions|Common Questions]]
 * **Plugin Developers**
   * [[Integration|Integration]]
