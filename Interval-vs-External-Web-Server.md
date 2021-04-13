@@ -19,39 +19,26 @@ Pl3xMap ships with a very basic internal web server to help host your map files.
     port: 8080
 ```
 
-By default, the internal web server is enabled for your convenience. If you need a more advanced setup (like ssl certs) you will want to use an external server instead.
+By default, the internal web server is enabled for your convenience. If you need a more advanced setup (like SSL certs) you will want to use an external server instead.
 
-The default address to bind to is `0.0.0.0` which simply means "any address the machine gets". It is only used if you have multiple network cards installed on the machine and need to bind to a specific one. If you dont understand what that means, then this option isn't for you and you should leave it alone.
+The default address to bind to is `0.0.0.0` which simply means "any address the machine gets". It is only used if you have multiple network cards installed on the machine and need to bind to a specific one. If you don't understand what that means, then this option isn't for you and you should leave it alone.
 
 The default port is 8080. You will want to ensure this port is open to outside internet connections so others can access the map. If you have access to port 80 and no other services are using it, you can set it to port 80 which will allow users to use the map without specifying a port in the address bar.
 
 ## External Server
 
-There are 2 main options people use these days for web servers. Apache2, and Nginx.
+Some users may want to disable the internal web server to use their own external web server. Thanks to @KoxSosen who wrote the majority of this guide.
 
-### Apache
-
-_todo_
-
-### Nginx
-
-This guide will show you how to serve the map with Nginx without a Reverse Proxy w/ SSL. Thanks to @KoxSosen for putting it together.
-
-This guide assumes that you have:
+Before you begin, ensure you have:
 - root/sudo access on the machine
-- you run a linux distro with `apt-get`
-- you have TCP ports `80` and `443` open
-- you already ran pl3xmap once with the internal webserver enabled  
-- the server is currently offline
-- you have **the latest stable release** of Nginx installed (`1.19.8` as of writing this)
-- the nginx config has not been modified since installation (Should not be an issue if you know what you're doing)
-- you've followed this guide up to Step 4: https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-ubuntu-20-04
+- a Linux distro with `apt` (Debian, Ubuntu, etc.)
+- TCP ports `80` and `443` available and open
+- already ran Pl3xMap once with the internal web server enabled
+- the Minecraft server is currently offline
 
+#### 1 - Set up a server directory for Pl3xMap
 
-
-#### 1 - Set up a Server Block for Pl3xMap
-
-This will be the directory that Nginx will serve the map from
+This will be the directory that the web server will serve the map from
 
 ```sh
 $ sudo mkdir -p /var/www/YOUR_DOMAIN/html
@@ -61,7 +48,7 @@ Replace `YOUR_DOMAIN` with the domain you wish to use. This can be the name of y
 
 ***
 
-#### 2 - Assign the correct permissions to the server block
+#### 2 - Assign the correct permissions to the server directory
 
 This will allow your user to read/write to the directory
 
@@ -75,11 +62,11 @@ $ sudo chmod -R 755 /var/www/YOUR_DOMAIN
 
 ***
 
-#### 3 - Move the files from the default pl3xmap web directory (`~/plugins/Pl3xMap/web`) to Ngnix's web root directory (`/var/www/YOUR_DOMAIN/html`)
+#### 3 - Move the files from the default Pl3xMap web directory (`~/plugins/Pl3xMap/web`) to the web server's web root directory (`/var/www/YOUR_DOMAIN/html`)
 
 This can be done in one of two ways:
 
-##### Creating a symlink from the pl3xmap web directory:
+##### Creating a symlink from the Pl3xMap web directory:
 
 ```sh
 $ sudo ln -s /path/to/your/server/plugins/Pl3xMap/web /var/www/YOUR_DOMAIN/html
@@ -87,17 +74,17 @@ $ sudo ln -s /path/to/your/server/plugins/Pl3xMap/web /var/www/YOUR_DOMAIN/html
 
 As usual, replace `YOUR_DOMAIN` with your domain, and `/path/to/your/server/` to the path where you run the server.
 
-Updating the path in pl3xmap's config is not required if using a symlink. Instead, your server block configuration will require additional options.
+Updating the path in Pl3xMap's config is not required if using a symlink. Instead, your server block configuration will require additional options.
 
-##### Copying the web directory to nginx's root directory:
+##### Copying the web directory to the web server's root directory:
 
 ```sh
-$ sudo cp /path/to/your/server/plugins/Pl3xMap/web /var/www/YOUR_DOMAIN/html 
+$ sudo cp /path/to/your/server/plugins/Pl3xMap/web /var/www/YOUR_DOMAIN/html
 ```
 
 As usual, replace `YOUR_DOMAIN` with your domain, and `/path/to/your/server/` to the path where you run the server.
 
-Now that you moved the web directory to `/var/www/YOUR_DOMAIN/html`, you need to update the path in pl3xmap's config.
+Now that you moved the web directory to `/var/www/YOUR_DOMAIN/html`, you need to update the path in Pl3xMap's config.
 
 The option can be found in [`config.yml`](Default-config.yml):
 ```yml
@@ -112,7 +99,98 @@ The option can be found in [`config.yml`](Default-config.yml):
 
 ***
 
-#### 4 - Setting up the server block
+#### 4 - Configure your web server
+
+There are two different sections for configuring Apache2 and NGINX.
+
+- [Apache2](#apache)
+- [NGINX](#nginx)
+
+Once you completed all of the steps for either web server, move on to step 5.
+
+***
+
+#### 5 - Add SSL for an encrypted connection & security
+
+SSL is important to keep the users accessing your site secure.  
+You can set up SSL pretty quickly by running the commands below:
+
+```sh
+$ sudo apt-get update
+$ sudo apt-get install certbot
+$ sudo cerbot --YOUR_WEBSERVER
+```
+
+Replace `YOUR_WEBSERVER` with either `apache` or `nginx` depending on which web server you set up.
+
+Make sure to choose your domain/site and your preferred options during the installation. Wait for it to finish and SSL should be set up.
+
+### Apache2
+
+This part of the guide covers how to serve the map with Apache2 without a reverse proxy with SSL. @Encode42 put this part together.
+
+This guide assumes that you have:
+- You have **the latest stable release** of Apache2 installed (`2.4.46` as of writing this)
+- The Apache config has not been modified since installation (Should not be an issue if you know what you're doing)
+- You've followed the first step of this guide: https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-ubuntu-20-04
+
+#### 1 - Setting up the Apache2 site
+
+```sh
+$ sudo nano /etc/apache2/sites-available/YOUR_DOMAIN.conf
+```
+
+This will create a new file under `/etc/apache2/sites-available`. Paste the snippet below:
+
+```yaml
+<VirtualHost *:80>
+	DocumentRoot /var/www/YOUR_DOMAIN/html # sets the root dir
+
+	ServerName YOUR_DOMAIN # the name of the server
+</VirtualHost>
+```
+
+This will create a new site config for Pl3xMap. As usual, replace `YOUR_DOMAIN` with your domain.  
+After you're done editing the file, do `Ctrl + S` to save the file and `Ctrl + X` to exit.
+
+***
+
+#### 2 - Activating the site
+
+```sh
+$ sudo a2ensite YOUR_DOMAIN.conf
+```
+
+This command will symlink our site file with one in `/etc/apache2/sites-enabled/`. This is the directory where Apache2 will read and enable live sites.
+
+***
+
+#### 3 - Test and restart Apache2
+
+```sh
+$ sudo apache2ctl configtest
+```
+
+Testing is very important. This command will check for syntax errors and any misconfigured options.
+
+```sh
+$ sudo systemctl restart apache2
+```
+
+If there were no errors, restart Apache2 with this command. Start up your Minecraft server and make sure nothing appears in `/path/to/your/server/plugins/Pl3xMap/web`.
+
+Navigating to `http://YOUR_IP/` should show you the map.
+
+### NGINX
+
+This part of the guide will show you how to serve the map with NGINX without a Reverse Proxy w/ SSL. Thanks to @KoxSosen for putting it together.
+
+This guide assumes that you have:
+- You have **the latest stable release** of NGINX installed (`1.19.8` as of writing this)
+- The NGINX config has not been modified since installation (Should not be an issue if you know what you're doing)
+- You've followed this guide up to Step 4: https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-ubuntu-20-04
+
+#### 1 - Setting up the NGINX site
 
 ```sh
 $ sudo nano /etc/nginx/sites-available/YOUR_DOMAIN
@@ -120,7 +198,7 @@ $ sudo nano /etc/nginx/sites-available/YOUR_DOMAIN
 
 This will create a new file under `/etc/nginx/sites-available`. Paste the snippet below:
 
-```yml
+```yaml
 server {
   listen 80; # listens on port 80
   listen [::]:80; # listen to all addresses on port 80
@@ -134,21 +212,20 @@ server {
     try_files $uri $uri/ =404; # if location == null return 404
   }
 }
-
 ```
 
-This will create a new block for pl3xmap. As usual, replace `YOUR_DOMAIN` with your domain.  
+This will create a new site config for Pl3xMap. As usual, replace `YOUR_DOMAIN` with your domain.  
 After you're done editing the file, do `Ctrl + S` to save the file and `Ctrl + X` to exit.
 
 ***
 
-#### 5 - Activating the server block
+#### 2 - Activating the site
 
 ```sh
 $ sudo ln -s /etc/nginx/sites-available/YOUR_DOMAIN /etc/nginx/sites-enabled/
 ```
 
-This command will symlink our new block file with one in `/etc/ngnix/sites-enabled/`. This is the directory where Nginx will read for live site blocks, and enable them.
+This command will symlink our new site file with one in `/etc/ngnix/sites-enabled/`. This is the directory where NGINX will read for live sites, and enable them.
 
 To avoid a possible hash bucket memory problem that can arise from adding additional server names, it is necessary to adjust a single value in the `/etc/nginx/nginx.conf` file:
 
@@ -166,38 +243,18 @@ This option controls server names. You can learn more [here](https://gist.github
 
 ***
 
-#### 6 - Testing our configuration
+#### 3 - Test and restart NGINX
 
 ```sh
 $ sudo nginx -t
 ```
 
-Testing is very important. This command will check for syntax errors and any misconfigured options
-
-***
-
-#### 7 - Restart Nginx
+Testing is very important. This command will check for syntax errors and any misconfigured options.
 
 ```sh
 $ sudo systemctl restart nginx
 ```
 
-If there were no errors, restart Nginx with this command. Start up your server and make sure nothing appears in `/path/to/your/server/plugins/Pl3xMap/web`
+If there were no errors, restart NGINX with this command. Start up your Minecraft server and make sure nothing appears in `/path/to/your/server/plugins/Pl3xMap/web`.
 
 Navigating to `http://YOUR_IP/` should show you the map.
-
-***
-
-#### 8 - Add ssl for an encrypted connection & security
-
-If you would like to do it manually, please refer to [this guide](https://github.com/mikroskeem/nginx-config/blob/master/doc/certbot.md). Otherwise, you can set up SSL pretty quickly by running the commands below:
-
-```sh
-$ sudo apt-get update
-$ sudo apt-get install certbot
-$ sudo cerbot --nginx
-```
-
-Make sure to choose your server block and your preferred option during the installation. Wait for it to finish and SSL should be set up.
-
-***
