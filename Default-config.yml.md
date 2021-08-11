@@ -7,6 +7,10 @@ config-version: 1
 # global settings which apply across the entire plugin/server
 settings:
 
+  # set the web address players use to connect to your map. this
+  # is only used for the fabric client mod to know where to connect
+  web-address: http://localhost:8080
+
   # output extra information to console (can be spammy)
   debug-mode: false
 
