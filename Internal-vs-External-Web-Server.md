@@ -29,7 +29,7 @@ The default port is 8080. You will want to ensure this port is open to outside i
 
 Some users may want to disable the internal web server to use their own external web server.
 
-If you cannot save tiles to the same machine the web server will run on and do not need to disable the internal web server, you can set up a [reverse proxy](#reverse-proxy). Otherwise, you can follow this section to route all traffic through an external web server.
+If you cannot save tiles on the same machine the web server will run on and do not need to disable the internal web server, you can set up a [reverse proxy](#reverse-proxy). Otherwise, you can follow this section to route all traffic through an external web server.
 
 Before you begin, ensure you have:
 - root/sudo access on the machine
@@ -115,8 +115,8 @@ After either of the above sections are finished, follow [Enabling SSL](#enabling
 This part of the guide covers how to serve the map with Apache2 without a reverse proxy.
 
 This section assumes that you have:
-- You have **the latest stable release** of Apache2 installed (`2.4.49` as of writing this)
-- The Apache config has not been modified since installation (Should not be an issue if you know what you're doing)
+- **the latest stable release** of Apache2 installed (`2.4.49` as of writing this)
+- not modified The Apache config since installation (Should not be an issue if you know what you're doing)
 - You've followed the first step of this guide: https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-ubuntu-20-04
 
 #### 1 - Setting up the Apache2 site
@@ -171,8 +171,8 @@ Navigating to `http://YOUR_DOMAIN/` should show you the map.
 This part of the guide will show you how to serve the map with NGINX without a reverse proxy.
 
 This section assumes that you have:
-- You have **the latest stable release** of NGINX installed (`1.20.1` as of writing this)
-- The NGINX config has not been modified since installation (Should not be an issue if you know what you're doing)
+- **the latest stable release** of NGINX installed (`1.20.1` as of writing this)
+- not modified The NGINX config since installation (Should not be an issue if you know what you're doing)
 - You've followed this guide up to Step 4: https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-ubuntu-20-04
 
 #### 1 - Setting up the NGINX site
@@ -268,8 +268,8 @@ After either of the above sections are finished, follow [Enabling SSL](#enabling
 This part of the guide covers how to serve the map with Apache2 with a reverse proxy.
 
 This section assumes that you have:
-- You have **the latest stable release** of Apache2 installed (`2.4.49` as of writing this)
-- The Apache config has not been modified since installation (Should not be an issue if you know what you're doing)
+- **the latest stable release** of Apache2 installed (`2.4.49` as of writing this)
+- not modified The Apache config since installation (Should not be an issue if you know what you're doing)
 - You've followed the first step of this guide: https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-ubuntu-20-04
 
 #### 1 - Setting up the Apache2 site
@@ -290,7 +290,7 @@ This will create a new file under `/etc/apache2/sites-available`. Paste the snip
 </VirtualHost>
 ```
 
-This will create a new site config for Pl3xMap. Ensure to replace `YOUR_DOMAIN` with your domain, `MAP_IP` with the IP hosting your Pl3xMap instance, and `MAP_PORT` with the port Pl3xMap is hosted on.  
+This will create a new site config for Pl3xMap. Replace `YOUR_DOMAIN` with your domain, `MAP_IP` with the IP hosting your Pl3xMap instance, and `MAP_PORT` with the port Pl3xMap is hosted on.  
 After you're done editing the file, do `Ctrl + S` to save the file and `Ctrl + X` to exit.
 
 ***
@@ -351,7 +351,7 @@ server {
 }
 ```
 
-This will create a new site config for Pl3xMap. Ensure to replace `YOUR_DOMAIN` with your domain, `MAP_IP` with the IP hosting your Pl3xMap instance, and `MAP_PORT` with the port Pl3xMap is hosted on.  
+This will create a new site config for Pl3xMap. Replace `YOUR_DOMAIN` with your domain, `MAP_IP` with the IP hosting your Pl3xMap instance, and `MAP_PORT` with the port Pl3xMap is hosted on.  
 After you're done editing the file, do `Ctrl + S` to save the file and `Ctrl + X` to exit.
 
 ***
